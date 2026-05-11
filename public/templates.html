@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>提示模板 | Ken Image Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="templates-page">
+    <header class="template-page-topbar">
+      <a class="template-page-brand" href="/">
+        <img class="brand-logo" src="/ken-logo.jpg" alt="Ken logo" />
+        <span>Ken Image</span>
+      </a>
+      <nav>
+        <a href="/">创作台</a>
+        <a class="is-active" href="/templates.html">提示模板</a>
+        <a href="/history.html">历史记录</a>
+      </nav>
+      <div class="language-switch" aria-label="Language">
+        <button class="language-button" type="button" data-lang="zh">中文</button>
+        <button class="language-button" type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main class="template-page">
+      <section class="template-page-hero">
+        <p class="eyebrow" data-template-i18n="eyebrow">Prompt Gallery</p>
+        <h1 data-template-i18n="title">提示词模板库</h1>
+        <p data-template-i18n="subtitle">
+          从真实 GPT Image 2 案例中整理出可复用模板。点击任意卡片查看大图、完整 prompt，并复制或直接带回创作台。
+        </p>
+      </section>
+
+      <section class="template-gallery" id="templateGallery" aria-label="提示模板列表"></section>
+    </main>
+
+    <section class="template-modal hidden" id="templateModal" aria-modal="true" role="dialog">
+      <button class="template-modal-backdrop" id="modalBackdrop" type="button" aria-label="关闭"></button>
+      <article class="template-modal-panel">
+        <div class="template-modal-media">
+          <img id="modalImage" alt="" />
+        </div>
+        <div class="template-modal-content">
+          <button class="template-modal-close" id="modalCloseButton" type="button" aria-label="关闭">×</button>
+          <h2 id="modalTitle"></h2>
+          <p class="template-modal-stats" id="modalStats"></p>
+          <p class="template-modal-description" id="modalDescription"></p>
+
+          <div class="template-modal-meta">
+            <div>
+              <span>Source</span>
+              <strong id="modalSource"></strong>
+            </div>
+            <div>
+              <span>Author</span>
+              <strong id="modalAuthor"></strong>
+            </div>
+            <div>
+              <span>Language</span>
+              <strong id="modalLanguage"></strong>
+            </div>
+          </div>
+
+          <div class="template-modal-tags" id="modalTags"></div>
+
+          <div class="template-full-prompt">
+            <span>Full prompt</span>
+            <p id="modalPrompt"></p>
+          </div>
+
+          <div class="template-modal-actions">
+            <button class="ghost-button" id="copyPromptButton" type="button">复制提示词</button>
+            <button class="primary-button" id="usePromptButton" type="button">使用提示词</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <script src="/templates-data.js"></script>
+    <script src="/templates.js"></script>
+  </body>
+</html>

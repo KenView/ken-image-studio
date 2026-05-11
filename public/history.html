@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>历史记录 | Ken Image Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="templates-page">
+    <header class="template-page-topbar">
+      <a class="template-page-brand" href="/">
+        <img class="brand-logo" src="/ken-logo.jpg" alt="Ken logo" />
+        <span>Ken Image</span>
+      </a>
+      <nav>
+        <a href="/">创作台</a>
+        <a href="/templates.html">提示模板</a>
+        <a class="is-active" href="/history.html">历史记录</a>
+      </nav>
+      <div class="language-switch" aria-label="Language">
+        <button class="language-button" type="button" data-lang="zh">中文</button>
+        <button class="language-button" type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main class="template-page">
+      <section class="template-page-hero history-page-hero">
+        <div>
+          <p class="eyebrow" data-history-i18n="eyebrow">History Gallery</p>
+          <h1 data-history-i18n="title">生成历史</h1>
+          <p data-history-i18n="subtitle">
+            回看最近生成的图片、提示词和参数。点击记录查看大图详情，也可以复制提示词或带回创作台继续修改。
+          </p>
+        </div>
+        <button class="ghost-button" id="clearHistoryPageButton" type="button" data-history-i18n="clearAll">清空历史</button>
+      </section>
+
+      <section class="template-gallery" id="historyGallery" aria-label="生成历史列表"></section>
+      <section class="history-page-empty hidden" id="historyEmptyState">
+        <strong data-history-i18n="emptyTitle">暂无生成记录</strong>
+        <p data-history-i18n="emptyHint">生成图片后，记录会出现在这里。</p>
+        <a class="primary-button" href="/" data-history-i18n="goCreate">去创作</a>
+      </section>
+    </main>
+
+    <section class="template-modal hidden" id="historyModal" aria-modal="true" role="dialog">
+      <button class="template-modal-backdrop" id="historyModalBackdrop" type="button" aria-label="关闭"></button>
+      <article class="template-modal-panel">
+        <div class="template-modal-media">
+          <div class="history-modal-images" id="modalImages"></div>
+        </div>
+        <div class="template-modal-content">
+          <button class="template-modal-close" id="historyModalCloseButton" type="button" aria-label="关闭">×</button>
+          <h2 id="modalHistoryTitle"></h2>
+          <p class="template-modal-stats" id="modalHistoryStats"></p>
+          <p class="template-modal-description" id="modalHistoryDescription"></p>
+
+          <div class="template-modal-meta history-modal-meta">
+            <div>
+              <span>Model</span>
+              <strong id="modalModel"></strong>
+            </div>
+            <div>
+              <span>Mode</span>
+              <strong id="modalMode"></strong>
+            </div>
+            <div>
+              <span>Size</span>
+              <strong id="modalSize"></strong>
+            </div>
+            <div>
+              <span>Quality</span>
+              <strong id="modalQuality"></strong>
+            </div>
+          </div>
+
+          <div class="template-full-prompt">
+            <span>Prompt</span>
+            <p id="modalHistoryPrompt"></p>
+          </div>
+
+          <div class="template-modal-actions">
+            <button class="ghost-button" id="copyHistoryPromptButton" type="button">复制提示词</button>
+            <button class="primary-button" id="reuseHistoryPromptButton" type="button">继续使用</button>
+            <button class="ghost-button" id="deleteHistoryItemButton" type="button">删除记录</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <script src="/history.js"></script>
+  </body>
+</html>

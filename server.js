@@ -11,10 +11,7 @@ loadEnvFile(path.join(ROOT, ".env"));
 
 const PORT = Number(process.env.PORT || 3000);
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "";
-const OPENAI_BASE_URL = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(
-  /\/+$/,
-  "",
-);
+const OPENAI_BASE_URL = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
 const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-1.5";
 const IMAGE_GENERATION_PATH = process.env.IMAGE_GENERATION_PATH || "/images/generations";
 const IMAGE_EDIT_PATH = process.env.IMAGE_EDIT_PATH || "/images";
@@ -60,10 +57,7 @@ function loadEnvFile(filePath) {
 
     if (!key || process.env[key] !== undefined) continue;
 
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1);
     }
 
@@ -261,7 +255,6 @@ function normalizeGenerationInput(raw, files) {
   if (!Number.isInteger(outputCompression) || outputCompression < 0 || outputCompression > 100) {
     throw new Error("输出压缩参数必须在 0 到 100 之间。");
   }
-
   if (files.length > MAX_UPLOAD_IMAGES) {
     throw new Error(`最多只能上传 ${MAX_UPLOAD_IMAGES} 张参考图。`);
   }
@@ -339,7 +332,7 @@ async function callOpenAI(endpoint, options) {
     });
   } catch (error) {
     if (error.name === "AbortError") {
-      throw new Error(`图片 API 请求超时，请检查中转站是否可用，或稍后再试。`);
+      throw new Error("图片 API 请求超时，请稍后再试或检查中转服务是否可用。");
     }
     throw new Error(`无法连接图片 API 服务：${error.message || "fetch failed"}`);
   } finally {
@@ -349,16 +342,13 @@ async function callOpenAI(endpoint, options) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const message =
-      payload?.error?.message ||
-      payload?.message ||
-      `OpenAI API request failed with status ${response.status}.`;
+      payload?.error?.message || payload?.message || `OpenAI API request failed with status ${response.status}.`;
+
     if (/insufficient\s+balance/i.test(message)) {
-      throw new Error("中转站余额不足，请先到 xlabapi 后台充值或检查 gpt-image 分组额度。");
+      throw new Error("中转站余额不足，请先充值或检查 gpt-image 分组额度。");
     }
     if (/upstream service temporarily unavailable/i.test(message)) {
-      throw new Error(
-        "中转站图片编辑上游暂时不可用，或当前 Key/分组不支持上传改图接口。请稍后再试，或向 xlabapi 确认是否支持 /v1/images/edits。",
-      );
+      throw new Error("中转站图片编辑上游暂时不可用，或当前 Key/分组不支持上传改图接口。请稍后再试。");
     }
     throw new Error(message);
   }
@@ -436,7 +426,7 @@ function normalizeOpenAIImages(payload, outputFormat) {
 async function handleGenerate(req, res) {
   if (!OPENAI_API_KEY) {
     json(res, 500, {
-      error: "服务器还没有配置 OPENAI_API_KEY。",
+      error: "服务端还没有配置 OPENAI_API_KEY。",
     });
     return;
   }
@@ -503,9 +493,7 @@ function serveStatic(req, res) {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
-    const cacheControl = requestedPath.startsWith("/generated/")
-      ? "public, max-age=86400"
-      : "no-cache";
+    const cacheControl = requestedPath.startsWith("/generated/") ? "public, max-age=86400" : "no-cache";
 
     res.writeHead(200, {
       "content-type": contentType,

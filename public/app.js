@@ -7,7 +7,10 @@ const clearImagesButton = document.querySelector("#clearImagesButton");
 const referencePreview = document.querySelector("#referencePreview");
 const referenceStrip = document.querySelector("#referenceStrip");
 const generateButton = document.querySelector("#generateButton");
-const statusPill = document.querySelector("#statusPill");
+const notificationButton = document.querySelector("#notificationButton");
+const notificationPopover = document.querySelector("#notificationPopover");
+const notificationBackdrop = document.querySelector("#notificationBackdrop");
+const notificationCloseButton = document.querySelector("#notificationCloseButton");
 const modePill = document.querySelector("#modePill");
 const notice = document.querySelector("#notice");
 const emptyState = document.querySelector("#emptyState");
@@ -20,24 +23,38 @@ const resultMode = document.querySelector("#resultMode");
 const remainingCount = document.querySelector("#remainingCount");
 const expiresIn = document.querySelector("#expiresIn");
 const historyList = document.querySelector("#historyList");
-const historyEmpty = document.querySelector("#historyEmpty");
 const clearHistoryButton = document.querySelector("#clearHistoryButton");
 const languageButtons = document.querySelectorAll(".language-button");
+const templateGrid = document.querySelector("#templateGrid");
 
 let selectedFiles = [];
 const HISTORY_KEY = "ken-image-studio-history";
 const LANGUAGE_KEY = "ken-image-studio-language";
+const PENDING_PROMPT_KEY = "ken-image-studio-pending-prompt";
 const MAX_HISTORY_ITEMS = 30;
 const HISTORY_TTL_DAYS = 7;
 
 const i18n = {
   zh: {
-    createEyebrow: "Create Panel",
-    createTitle: "创作控制台",
+    navStudio: "创作台",
+    navTemplates: "提示模板",
+    navHistory: "历史记录",
+    sideCardLabel: "当前模式",
+    heroTitle: "用 GPT Image 快速生成可用视觉",
+    metricOneLabel: "生成方式",
+    metricOneValue: "文生图 / 图生图",
+    metricTwoLabel: "输出比例",
+    metricThreeLabel: "工作流",
+    metricThreeValue: "模板 + 参考图 + 历史",
+    createEyebrow: "Create",
+    createTitle: "创作参数",
     promptLabel: "提示词",
-    promptPlaceholder: "描述你想生成或修改的画面。上传参考图后，可以写：保留人物五官和衣服，把背景改成蓝色科技展厅。",
+    promptPlaceholder:
+      "描述你想生成或修改的画面。上传参考图后，可以写：保留主体姿态和服装，把背景改成蓝色科技展厅，增强商业海报质感。",
+    templateEyebrow: "Templates",
+    templateTitle: "常用模板",
     uploadTitle: "参考图 / 原图",
-    uploadHint: "PNG、JPG、WebP",
+    uploadHint: "拖入图片或选择文件，支持 PNG、JPG、WebP",
     chooseImage: "选择图片",
     referenceEyebrow: "Reference",
     referenceTitle: "参考图预览",
@@ -46,7 +63,8 @@ const i18n = {
     qualityLabel: "图片质量",
     startGenerate: "开始生成",
     generating: "生成中",
-    noticeDefault: "上传图片后会使用图片编辑/参考图生成；未上传图片时使用文本生成。结果默认 7 天后自动清理。",
+    noticeDefault:
+      "上传图片后会自动进入图生图/编辑模式；未上传图片时使用文生图。生成结果默认临时保留 7 天。",
     historyEyebrow: "History",
     historyTitle: "生成记录",
     emptyHistory: "暂无记录",
@@ -60,38 +78,51 @@ const i18n = {
     modeLabel: "模式",
     remainingLabel: "剩余额度",
     retentionLabel: "保留时间",
-    modeTextToImage: "Text to Image",
-    modeImageEdit: "Image Edit",
+    modeTextToImage: "文生图",
+    modeImageEdit: "图像编辑",
     ready: "Ready",
     working: "Working",
     remove: "移除",
     delete: "删除",
     download: "下载",
-    imageLabel: "Image",
-    textGenerate: "文本生成",
-    imageEdit: "图片编辑",
-    perHour: "次 / 小时",
+    imageLabel: "图片",
+    textGenerate: "文生图",
+    imageEdit: "图像编辑",
+    perHour: " / 小时",
     hours: "小时",
     unnamed: "未命名生成",
     enterPrompt: "请输入图片描述。",
-    skippedFiles: "部分文件被跳过：仅支持 PNG、JPG、WebP，单张不超过 50MB。",
+    skippedFiles: "部分文件已跳过：仅支持 PNG、JPG、WebP，单张不超过 50MB。",
     maxFiles: "最多保留前 16 张参考图。",
-    referencesAdded: "参考图已添加。当前会使用图片编辑/参考图生成模式。",
-    referencesCleared: "已清空参考图。当前会使用文本生成模式。",
+    referencesAdded: "参考图已添加，当前会使用图像编辑模式。",
+    referencesCleared: "已清空参考图，当前会使用文生图模式。",
     historyCleared: "历史记录已清空。",
-    submittingEdit: "正在提交图片编辑任务。",
-    submittingGenerate: "正在提交文本生成任务。",
+    submittingEdit: "正在提交图像编辑任务。",
+    submittingGenerate: "正在提交文生图任务。",
     generateFailed: "图片生成失败。",
     generateDone: "生成完成。图片已临时保存到服务器。",
     restoredHistory: "已恢复历史记录。",
   },
   en: {
-    createEyebrow: "Create Panel",
-    createTitle: "Creation Panel",
+    navStudio: "Studio",
+    navTemplates: "Templates",
+    navHistory: "History",
+    sideCardLabel: "Current mode",
+    heroTitle: "Create production-ready visuals with GPT Image",
+    metricOneLabel: "Modes",
+    metricOneValue: "Text / Image edit",
+    metricTwoLabel: "Ratios",
+    metricThreeLabel: "Workflow",
+    metricThreeValue: "Templates + References + History",
+    createEyebrow: "Create",
+    createTitle: "Generation Settings",
     promptLabel: "Prompt",
-    promptPlaceholder: "Describe the image you want to create or edit. After uploading a reference image, try: keep the subject, change the background to a blue tech showroom.",
+    promptPlaceholder:
+      "Describe the image you want to create or edit. After uploading a reference, try: keep the subject and outfit, change the background to a blue tech showroom, make it feel like a polished ad poster.",
+    templateEyebrow: "Templates",
+    templateTitle: "Prompt Templates",
     uploadTitle: "Reference / Source",
-    uploadHint: "PNG, JPG, WebP",
+    uploadHint: "Drop images here or choose files. PNG, JPG, and WebP are supported.",
     chooseImage: "Choose Image",
     referenceEyebrow: "Reference",
     referenceTitle: "Reference Preview",
@@ -100,7 +131,8 @@ const i18n = {
     qualityLabel: "Image Quality",
     startGenerate: "Generate",
     generating: "Generating",
-    noticeDefault: "Upload an image to edit from a reference. Without an upload, text-to-image will be used. Results are kept for 7 days by default.",
+    noticeDefault:
+      "Upload an image to switch into image-edit mode. Without uploads, text-to-image is used. Results are kept temporarily for 7 days.",
     historyEyebrow: "History",
     historyTitle: "History",
     emptyHistory: "No history yet",
@@ -141,6 +173,121 @@ const i18n = {
   },
 };
 
+const promptTemplates = {
+  zh: [
+    {
+      title: "微缩电商广告",
+      source: "Case 151",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case151/output.jpg",
+      summary: "把产品放进微缩工地场景，适合护肤、香氛、饮品等电商主图。",
+      prompt:
+        "生成一张超写实微缩场景产品广告：一个高端产品瓶/罐作为巨大主体，放在圆形展示台上。周围有微缩工作人员、脚手架、吊车、工具箱和施工细节，仿佛他们正在精心打造这个产品。整体为干净棚拍光、浅色高级背景、细节丰富、商业摄影质感、微缩移轴效果。请保留清晰产品标签区域，画面适合电商主图。",
+    },
+    {
+      title: "美食广告分镜",
+      source: "Case 163",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ecommerce_case163/output.jpg",
+      summary: "先出食品英雄图，再生成 9 宫格广告镜头板。",
+      prompt:
+        "生成一组高级食品广告视觉：第一部分是一张电影感食品英雄图，主体放在深色石质台面上，强调诱人的质地、热气、酱汁光泽、浅景深和温暖侧光。第二部分生成 9 宫格广告分镜板，表现从食材出现、组装、特写到最终英雄镜头的完整过程，加入运动箭头、镜头推进感、蒸汽和少量专业标注。整体风格为高端食品商业广告，无品牌水印。",
+    },
+    {
+      title: "奢华腕表广告",
+      source: "Case 144",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case144/output.jpg",
+      summary: "深色棚拍、金属高光、赛车感配色的高端产品广告。",
+      prompt:
+        "生成一张戏剧化奢侈腕表广告：深色摄影棚背景，主体是一只精钢计时腕表，以三分之四角度立在画面前景。表盘有细腻刻度、红色点缀、皮革表带和金属高光；旁边放一个高级礼盒或品牌包装作为陪衬。画面使用黑、炭灰、银色、赛车红和少量白色，强对比商业灯光，金属反光清晰，整体像高端汽车运动品牌广告。",
+    },
+    {
+      title: "角色设定卡",
+      source: "Case 2",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case2/output.jpg",
+      summary: "把角色整理成官方设定资料卡，含三视图、表情和色板。",
+      prompt:
+        "基于角色描述或参考图，制作一张专业角色设定资料卡。画面包含正面、侧面、背面三视图，多个面部表情变化，服装与装备细节拆解，主色板和简短世界观说明。使用清晰排版、白色或浅色背景、概念艺术风格，高分辨率，适合作为角色设计交付稿。",
+    },
+    {
+      title: "霓虹 UI 系统",
+      source: "Case 38",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case38/output.jpg",
+      summary: "一张图生成网页、移动端、卡片、按钮和控件规范。",
+      prompt:
+        "生成一套未来都市风格 UI 设计系统，灵感来自赛博朋克城市夜景。画面需要包含网页 Dashboard、移动端界面、卡片、按钮、表单控件、图标与配色规范。使用霓虹灯、玻璃反射、高对比光影，配色以蓝绿、紫、粉色霓虹为主，整体科技感强、层次清晰、适合产品视觉提案。",
+    },
+    {
+      title: "食物博物剖面",
+      source: "Case 68",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/case_case112/output.jpg",
+      summary: "把食物做成黑丝绒背景上的科学摄影剖面图。",
+      prompt:
+        "生成一张博物学风格食物剖面海报：选择一种食物，一半保持完整外观，一半剖开至核心，展示真实内部结构和材质。背景为纯黑丝绒，使用戏剧化标本照明，像科学摄影与古典油画结合。添加贴近结构边缘的手写感标注、左上角主标题和短副标题。整体写实、细节极致、非卡通、非简化图解。",
+    },
+  ],
+  en: [
+    {
+      title: "Miniature Product Ad",
+      source: "Case 151",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case151/output.jpg",
+      summary: "A product hero scene built like a tiny construction site.",
+      prompt:
+        "Create a hyper-realistic miniature product advertisement: an oversized premium bottle or package on a circular display platform, surrounded by tiny workers, scaffolding, cranes, tools, cones, and workshop details as if they are crafting the product. Use clean studio lighting, a refined pale background, rich miniature details, commercial photography polish, and a tilt-shift diorama feel. Keep a readable label area for the product.",
+    },
+    {
+      title: "Food Ad Storyboard",
+      source: "Case 163",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ecommerce_case163/output.jpg",
+      summary: "A cinematic food hero shot plus a 9-panel ad storyboard.",
+      prompt:
+        "Create a premium food advertising visual: first, a cinematic hero shot of the food on a dark stone surface with glossy texture, steam, sauce highlights, shallow depth of field, and warm side light. Then create a 9-panel commercial storyboard showing ingredients arriving, assembly, close-ups, motion arrows, camera push-ins, steam, and the final macro hero shot. Keep it polished, appetizing, and watermark-free.",
+    },
+    {
+      title: "Luxury Watch Ad",
+      source: "Case 144",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case144/output.jpg",
+      summary: "Dark studio lighting, metal highlights, and motorsport color cues.",
+      prompt:
+        "Create a dramatic luxury wristwatch advertisement in a dark studio. Show a stainless-steel chronograph watch standing upright at a three-quarter angle, with refined markers, red accents, leather strap stitching, and crisp metal reflections. Place a premium presentation box nearby. Use black, charcoal, silver, racing red, and a touch of white. Lighting should feel high contrast, polished, and suitable for a luxury automotive campaign.",
+    },
+    {
+      title: "Character Sheet",
+      source: "Case 2",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case2/output.jpg",
+      summary: "A professional reference sheet with turnarounds, expressions, and palette.",
+      prompt:
+        "Based on a character description or reference image, create a professional character reference sheet. Include front, side, and back views, several facial expressions, clothing and equipment breakdowns, a color palette, and a short world-building note. Use an organized layout, light background, high-resolution concept art styling, and clear production-ready presentation.",
+    },
+    {
+      title: "Neon UI System",
+      source: "Case 38",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case38/output.jpg",
+      summary: "A full UI design system board with web, mobile, cards, and controls.",
+      prompt:
+        "Create a futuristic city-inspired UI design system. Include a web dashboard, mobile screens, cards, buttons, form controls, icons, and a color/style guide. Use neon lighting, glass reflections, high-contrast shadows, and a palette of blue-green, purple, and pink neon. Make it layered, sharp, technical, and suitable for a product design pitch board.",
+    },
+    {
+      title: "Food Specimen Cutaway",
+      source: "Case 68",
+      image:
+        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/case_case112/output.jpg",
+      summary: "A museum-like scientific food cross-section on black velvet.",
+      prompt:
+        "Create a naturalist-style food cross-section poster. Choose one food item: one half remains intact, while the other half is cut open to reveal realistic internal structure and material texture. Place it on a pure black velvet background with dramatic specimen lighting, blending scientific photography and classical painting. Add handwritten annotations close to the structure, a title in the upper-left corner, and a short subtitle. Keep it realistic, detailed, and non-cartoon.",
+    },
+  ],
+};
+
 let currentLanguage = localStorage.getItem(LANGUAGE_KEY) || "zh";
 
 function t(key) {
@@ -164,10 +311,32 @@ function applyLanguage() {
   renderHistory();
 }
 
+function renderTemplates() {
+  if (!templateGrid) return;
+  templateGrid.innerHTML = "";
+  promptTemplates[currentLanguage].forEach((template) => {
+    const button = document.createElement("button");
+    button.className = "template-card";
+    button.type = "button";
+    button.innerHTML = `
+      <img src="${template.image}" alt="${escapeHtml(template.title)}" loading="lazy" />
+      <span class="template-source">${escapeHtml(template.source)}</span>
+      <strong>${escapeHtml(template.title)}</strong>
+      <small>${escapeHtml(template.summary)}</small>
+      <em>${escapeHtml(template.prompt)}</em>
+    `;
+    button.addEventListener("click", () => {
+      promptInput.value = template.prompt;
+      promptInput.focus();
+      showNotice(`${template.title} ${currentLanguage === "zh" ? "模板已填入提示词。" : "template loaded."}`);
+    });
+    templateGrid.appendChild(button);
+  });
+}
+
 function setBusy(isBusy) {
   generateButton.disabled = isBusy;
   generateButton.querySelector("span").textContent = isBusy ? t("generating") : t("startGenerate");
-  statusPill.textContent = isBusy ? t("working") : t("ready");
   loader.classList.toggle("hidden", !isBusy);
   emptyState.classList.add("hidden");
   if (isBusy) {
@@ -201,7 +370,9 @@ function renderReferences() {
 
     const meta = document.createElement("div");
     meta.className = "reference-meta";
-    meta.innerHTML = `<strong>${file.name}</strong><span>${(file.size / 1024 / 1024).toFixed(2)}MB</span>`;
+    meta.innerHTML = `<strong>${escapeHtml(file.name)}</strong><span>${(file.size / 1024 / 1024).toFixed(
+      2,
+    )}MB</span>`;
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -215,6 +386,13 @@ function renderReferences() {
 
     item.append(img, meta, remove);
     referenceStrip.appendChild(item);
+  });
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => {
+    const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
+    return entities[char];
   });
 }
 
@@ -262,7 +440,7 @@ function displayResultSet(images) {
 
     const img = document.createElement("img");
     img.src = `${image.url}?v=${Date.now()}`;
-    img.alt = `生成图片 ${index + 1}`;
+    img.alt = `${t("imageLabel")} ${index + 1}`;
 
     const footer = document.createElement("div");
     footer.className = "result-card-footer";
@@ -308,7 +486,8 @@ function cleanupHistory(history) {
 }
 
 function formatHistoryTime(createdAtMs) {
-  return new Intl.DateTimeFormat("zh-CN", {
+  const locale = currentLanguage === "en" ? "en-US" : "zh-CN";
+  return new Intl.DateTimeFormat(locale, {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",
@@ -345,7 +524,7 @@ function restoreHistoryItem(item) {
 
   metadata.classList.remove("hidden");
   modelName.textContent = item.model || "-";
-  resultMode.textContent = item.mode === "edit" ? "图片编辑" : "文本生成";
+  resultMode.textContent = item.mode === "edit" ? t("imageEdit") : t("textGenerate");
   remainingCount.textContent = typeof item.remaining === "number" ? `${item.remaining}${t("perHour")}` : "-";
   expiresIn.textContent = `${item.expiresInHours || 168} ${t("hours")}`;
 
@@ -362,6 +541,8 @@ function deleteHistoryItem(id) {
 }
 
 function renderHistory() {
+  if (!historyList) return;
+
   const history = readHistory();
   historyList.innerHTML = "";
 
@@ -384,7 +565,7 @@ function renderHistory() {
 
     const img = document.createElement("img");
     img.src = item.images?.[0]?.url || "";
-    img.alt = "历史生成图";
+    img.alt = t("historyTitle");
     preview.appendChild(img);
 
     const body = document.createElement("button");
@@ -423,10 +604,31 @@ clearImagesButton.addEventListener("click", () => {
   showNotice(t("referencesCleared"));
 });
 
-clearHistoryButton.addEventListener("click", () => {
-  writeHistory([]);
-  renderHistory();
-  showNotice(t("historyCleared"));
+if (clearHistoryButton) {
+  clearHistoryButton.addEventListener("click", () => {
+    writeHistory([]);
+    renderHistory();
+    showNotice(t("historyCleared"));
+  });
+}
+
+function openNotifications() {
+  notificationPopover?.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+
+function closeNotifications() {
+  notificationPopover?.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+
+notificationButton?.addEventListener("click", openNotifications);
+notificationBackdrop?.addEventListener("click", closeNotifications);
+notificationCloseButton?.addEventListener("click", closeNotifications);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !notificationPopover?.classList.contains("hidden")) {
+    closeNotifications();
+  }
 });
 
 languageButtons.forEach((button) => {
@@ -507,3 +709,10 @@ form.addEventListener("submit", async (event) => {
 });
 
 applyLanguage();
+
+const pendingPrompt = localStorage.getItem(PENDING_PROMPT_KEY);
+if (pendingPrompt) {
+  promptInput.value = pendingPrompt;
+  localStorage.removeItem(PENDING_PROMPT_KEY);
+  showNotice(currentLanguage === "zh" ? "模板提示词已填入，可以直接生成。" : "Template prompt loaded. You can generate now.");
+}
