@@ -1,0 +1,11 @@
+services:
+  gpt-image-web:
+    build: .
+    container_name: gpt-image-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./public/generated:/app/public/generated

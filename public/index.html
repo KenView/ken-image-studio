@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ken Image Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-topbar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="/ken-logo.jpg" alt="Ken logo" />
+          <div>
+            <p class="eyebrow">Image 2.0</p>
+            <h1>Ken Image Studio</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="language-switch" aria-label="Language">
+            <button class="language-button" type="button" data-lang="zh">中文</button>
+            <button class="language-button" type="button" data-lang="en">EN</button>
+          </div>
+          <span class="mode-pill" id="modePill">Text to Image</span>
+          <span class="status-pill" id="statusPill">Ready</span>
+        </div>
+      </header>
+
+      <section class="studio-grid">
+        <section class="control-panel" aria-label="图片生成控制台">
+          <div class="panel-head">
+            <p class="eyebrow" data-i18n="createEyebrow">Create Panel</p>
+            <h2 data-i18n="createTitle">创作控制台</h2>
+          </div>
+
+          <form id="generateForm" class="generate-form">
+            <label class="field prompt-field">
+              <span data-i18n="promptLabel">提示词</span>
+              <textarea
+                id="prompt"
+                name="prompt"
+                maxlength="32000"
+                placeholder="描述你想生成或修改的画面。上传参考图后，可以写：保留人物五官和衣服，把背景改成蓝色科技展厅。"
+                data-i18n-placeholder="promptPlaceholder"
+                required
+              ></textarea>
+            </label>
+
+            <div class="upload-card" id="uploadCard">
+              <input
+                class="file-input"
+                id="imageInput"
+                name="images"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+              />
+              <div class="upload-mark" aria-hidden="true"></div>
+              <div class="upload-copy">
+                <strong data-i18n="uploadTitle">参考图 / 原图</strong>
+                <span data-i18n="uploadHint">PNG、JPG、WebP</span>
+              </div>
+              <button class="secondary-button" id="pickImagesButton" type="button" data-i18n="chooseImage">选择图片</button>
+            </div>
+
+            <section class="reference-preview hidden" id="referencePreview" aria-label="参考图预览">
+              <div class="compact-head">
+                <div>
+                  <p class="eyebrow" data-i18n="referenceEyebrow">Reference</p>
+                  <h3 data-i18n="referenceTitle">参考图预览</h3>
+                </div>
+                <button class="text-button" id="clearImagesButton" type="button" data-i18n="clear">清空</button>
+              </div>
+              <div class="reference-strip" id="referenceStrip"></div>
+            </section>
+
+            <div class="output-settings">
+              <label class="field">
+                <span data-i18n="sizeLabel">图片尺寸</span>
+                <select id="size" name="size">
+                  <option value="1024x1024">1024 × 1024</option>
+                  <option value="1536x1024">1536 × 1024</option>
+                  <option value="1024x1536">1024 × 1536</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span data-i18n="qualityLabel">图片质量</span>
+                <select id="quality" name="quality">
+                  <option value="medium">Standard</option>
+                  <option value="high">High</option>
+                  <option value="low">Draft</option>
+                </select>
+              </label>
+            </div>
+
+            <input id="outputFormat" name="outputFormat" type="hidden" value="png" />
+            <input id="background" name="background" type="hidden" value="auto" />
+            <input id="imageCount" name="imageCount" type="hidden" value="1" />
+            <input id="inputFidelity" name="inputFidelity" type="hidden" value="high" />
+            <input id="outputCompression" name="outputCompression" type="hidden" value="100" />
+            <input id="moderation" name="moderation" type="hidden" value="auto" />
+
+            <button class="primary-button" id="generateButton" type="submit">
+              <span data-i18n="startGenerate">开始生成</span>
+            </button>
+          </form>
+
+          <div class="notice" id="notice">
+            上传图片后会使用图片编辑/参考图生成；未上传图片时使用文本生成。结果默认 7 天后自动清理。
+          </div>
+        </section>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="result-toolbar">
+            <div>
+              <p class="eyebrow" data-i18n="resultEyebrow">Result</p>
+              <h2 data-i18n="resultTitle">生成结果</h2>
+            </div>
+            <a class="ghost-button hidden" id="downloadLink" href="#" download data-i18n="downloadFirst">下载首图</a>
+          </div>
+
+          <div class="result-frame" id="resultFrame">
+            <div class="empty-state" id="emptyState">
+              <div class="spark">K</div>
+              <strong data-i18n="emptyResultTitle">等待生成</strong>
+              <p data-i18n="emptyResultHint">结果会显示在这里</p>
+            </div>
+            <div class="loader hidden" id="loader">
+              <span></span>
+              <p data-i18n="generatingImage">正在生成图像</p>
+            </div>
+            <div class="result-gallery hidden" id="resultGallery"></div>
+          </div>
+
+          <div class="metadata hidden" id="metadata">
+            <div>
+              <span data-i18n="modelLabel">模型</span>
+              <strong id="modelName">-</strong>
+            </div>
+            <div>
+              <span data-i18n="modeLabel">模式</span>
+              <strong id="resultMode">-</strong>
+            </div>
+            <div>
+              <span data-i18n="remainingLabel">剩余额度</span>
+              <strong id="remainingCount">-</strong>
+            </div>
+            <div>
+              <span data-i18n="retentionLabel">保留时间</span>
+              <strong id="expiresIn">-</strong>
+            </div>
+          </div>
+
+          <section class="history-panel" aria-label="生成历史">
+            <div class="compact-head">
+              <div>
+                <p class="eyebrow" data-i18n="historyEyebrow">History</p>
+                <h3 data-i18n="historyTitle">生成记录</h3>
+              </div>
+              <button class="text-button" id="clearHistoryButton" type="button" data-i18n="clear">清空</button>
+            </div>
+            <div class="history-list" id="historyList">
+              <p class="history-empty" id="historyEmpty" data-i18n="emptyHistory">暂无记录</p>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

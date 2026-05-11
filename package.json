@@ -1,0 +1,13 @@
+{
+  "name": "ken-gpt-image-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A no-login GPT Image web app with server-side OpenAI API calls and temporary local image storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
