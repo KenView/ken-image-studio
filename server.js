@@ -34,6 +34,7 @@ const MIME_TYPES = {
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".ico": "image/x-icon",
+  ".svg": "image/svg+xml",
 };
 
 const ALLOWED_UPLOAD_TYPES = new Set(["image/png", "image/jpeg", "image/jpg", "image/webp"]);

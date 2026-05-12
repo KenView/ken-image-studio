@@ -26,7 +26,7 @@ cp .env.example .env
 
 ```bash
 OPENAI_API_KEY=你的 OpenAI API Key
-OPENAI_BASE_URL=https://xlabapi.com/v1
+OPENAI_BASE_URL=https://ai.bututrip.fun/v1
 OPENAI_IMAGE_MODEL=gpt-image-2
 IMAGE_GENERATION_PATH=/images/generations
 IMAGE_EDIT_PATH=/images/edits
