@@ -1,4 +1,4 @@
-window.KEN_TEMPLATE_GROUPS = {
+﻿window.KEN_TEMPLATE_GROUPS = {
   zh: [
     {
       id: "miniature-product-ad",
@@ -9,7 +9,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 151,
       likes: 24,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case151/output.jpg",
+        "/template-images/poster_case151.jpg",
       description:
         "把产品放进精巧的微缩工地场景中，让小人、脚手架、吊车和工具围绕主体工作。适合护肤、香氛、饮品等电商主图。",
       tags: ["电商", "产品摄影", "微缩场景", "广告", "商业海报"],
@@ -25,7 +25,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 163,
       likes: 31,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ecommerce_case163/output.jpg",
+        "/template-images/ecommerce_case163.jpg",
       description: "先生成电影感食品英雄图，再整理成 9 宫格广告分镜，适合餐饮品牌和短视频脚本。",
       tags: ["美食", "广告分镜", "电商", "商业摄影", "Storyboard"],
       prompt:
@@ -40,7 +40,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 144,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case144/output.jpg",
+        "/template-images/poster_case144.jpg",
       description: "深色摄影棚、精钢腕表、赛车红点缀和硬朗金属高光，适合高端配饰广告。",
       tags: ["腕表", "奢侈品", "产品广告", "黑红配色", "金属质感"],
       prompt:
@@ -55,7 +55,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 102,
       likes: 22,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case2/output.jpg",
+        "/template-images/character_case2.jpg",
       description: "把角色整理成官方设定资料卡，包含三视图、表情变化、服装拆解、装备细节和色板。",
       tags: ["角色设计", "设定卡", "三视图", "概念艺术", "IP"],
       prompt:
@@ -70,7 +70,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 138,
       likes: 20,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case38/output.jpg",
+        "/template-images/ui_case38.jpg",
       description: "一张图生成网页 Dashboard、移动端界面、卡片、按钮、表单控件和配色规范。",
       tags: ["UI", "设计系统", "Dashboard", "赛博朋克", "科技感"],
       prompt:
@@ -85,7 +85,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 168,
       likes: 27,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/case_case112/output.jpg",
+        "/template-images/case_case112.jpg",
       description: "把食物做成黑丝绒背景上的科学摄影剖面图，带手写感结构标注。",
       tags: ["食物", "剖面图", "博物学", "科学摄影", "海报"],
       prompt:
@@ -100,7 +100,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 111,
       likes: 19,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case11/output.jpg",
+        "/template-images/character_case11.jpg",
       description: "把知名游戏的视觉气质放进具体城市或市场，生成有地域细节的开放世界宣传图。",
       tags: ["游戏", "本地化", "城市", "角色场景", "海报"],
       prompt:
@@ -115,7 +115,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 115,
       likes: 21,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case15/output.jpg",
+        "/template-images/character_case15.jpg",
       description: "把电视剧主题改造成像素养成类游戏概念图，包含场景、角色三视图、特写和剧情梗概。",
       tags: ["像素游戏", "电视剧", "概念板", "角色", "场景"],
       prompt:
@@ -130,7 +130,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 104,
       likes: 17,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case4/output.jpg",
+        "/template-images/ui_case4.jpg",
       description: "把古代人物和现代社交媒体界面结合，生成有梗、有界面细节的穿越式 UI 图。",
       tags: ["UI", "社交媒体", "宋朝", "幽默", "古今融合"],
       prompt:
@@ -145,7 +145,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 105,
       likes: 20,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case105/output.jpg",
+        "/template-images/ui_case105.jpg",
       description: "生成无边框多宫格图板，每格独立但主体一致，适合系列视觉、情绪板和人物故事板。",
       tags: ["多宫格", "一致性", "情绪板", "人物", "系列图"],
       prompt:
@@ -160,7 +160,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 160,
       likes: 28,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case160/output.jpg",
+        "/template-images/poster_case160.jpg",
       description: "把单张产品图改造成 9 宫格竖屏广告分镜，带镜头标题、时间点和商业拍摄说明。",
       tags: ["电商", "TVC", "分镜", "产品视频", "9宫格"],
       prompt:
@@ -175,7 +175,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 112,
       likes: 24,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case112/output.jpg",
+        "/template-images/poster_case112.jpg",
       description: "围绕角色 IP 生成品牌识别、包装、海报、社媒和周边商品的完整设计板。",
       tags: ["品牌", "周边", "IP", "包装", "设计板"],
       prompt:
@@ -190,7 +190,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 106,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case106/output.jpg",
+        "/template-images/ui_case106.jpg",
       description: "生成一张真实感手写信图片，适合情感文案、感谢信、品牌便签和社媒图。",
       tags: ["手写", "信件", "情感", "纸张", "真实感"],
       prompt:
@@ -205,7 +205,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 132,
       likes: 23,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case132/output.jpg",
+        "/template-images/poster_case132.jpg",
       description: "把真实建筑照片转成精致动画电影背景，保留构图和建筑细节。",
       tags: ["建筑", "动画背景", "照片改绘", "电影感", "场景"],
       prompt:
@@ -220,7 +220,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 64,
       likes: 16,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case89/output.jpg",
+        "/template-images/poster_case89.jpg",
       description: "生成东方武侠角色海报，红衣、悬崖、落日和飞针等经典意象。",
       tags: ["武侠", "电影海报", "角色", "东方", "意境"],
       prompt:
@@ -235,7 +235,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 65,
       likes: 16,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case90/output.jpg",
+        "/template-images/poster_case90.jpg",
       description: "把经典故事或品牌创意重制成 90 年代港片风格海报。",
       tags: ["港片", "复古", "电影海报", "胶片", "创意联名"],
       prompt:
@@ -250,7 +250,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 136,
       likes: 22,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case136/output.jpg",
+        "/template-images/ui_case136.jpg",
       description: "把人物转成大头潮玩公仔，穿足球球衣风街头套装。",
       tags: ["潮玩", "3D", "球衣", "公仔", "角色"],
       prompt:
@@ -265,7 +265,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 238,
       likes: 32,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case238/output.jpg",
+        "/template-images/poster_case238.jpg",
       description: "高端时尚拼贴海报：黑白胶片条带与彩色人物剪影叠加。",
       tags: ["时尚", "拼贴", "肖像", "海报", "杂志"],
       prompt:
@@ -280,7 +280,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 121,
       likes: 19,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/portrait_case77/output.jpg",
+        "/template-images/portrait_case77.jpg",
       description: "生成自然真实的 UGC 产品模特照片，强调肤色、光线、色彩和产品放置。",
       tags: ["UGC", "产品", "模特", "真实感", "社媒"],
       prompt:
@@ -295,7 +295,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 92,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case92/output.jpg",
+        "/template-images/ui_case92.jpg",
       description: "雨夜城市街道中的动作大片场景，人物奔跑、爆炸、车辆和碎片充满动势。",
       tags: ["动作", "电影感", "爆炸", "城市", "写实"],
       prompt:
@@ -310,7 +310,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 221,
       likes: 30,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case221/output.jpg",
+        "/template-images/poster_case221.jpg",
       description: "把咖啡杯变成一个微缩世界，适合饮品品牌超现实商业海报。",
       tags: ["咖啡", "超现实", "品牌海报", "商业", "饮品"],
       prompt:
@@ -327,7 +327,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 151,
       likes: 24,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case151/output.jpg",
+        "/template-images/poster_case151.jpg",
       description: "A product hero scene built like a tiny construction site for polished commerce ads.",
       tags: ["commerce", "product", "miniature", "advertising", "studio"],
       prompt:
@@ -342,7 +342,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 163,
       likes: 31,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ecommerce_case163/output.jpg",
+        "/template-images/ecommerce_case163.jpg",
       description: "A cinematic food hero shot plus a 9-panel storyboard for restaurant campaigns.",
       tags: ["food", "storyboard", "commerce", "commercial", "keyframes"],
       prompt:
@@ -357,7 +357,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 144,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case144/output.jpg",
+        "/template-images/poster_case144.jpg",
       description: "Dark studio lighting, metal highlights, leather details, and motorsport color cues.",
       tags: ["watch", "luxury", "product ad", "metal", "motorsport"],
       prompt:
@@ -372,7 +372,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 102,
       likes: 22,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case2/output.jpg",
+        "/template-images/character_case2.jpg",
       description: "A production-style character sheet with turnarounds, expressions, outfit details, and palette.",
       tags: ["character", "reference", "turnaround", "concept art", "IP"],
       prompt:
@@ -387,7 +387,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 138,
       likes: 20,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case38/output.jpg",
+        "/template-images/ui_case38.jpg",
       description: "A complete UI design system board with dashboards, mobile screens, controls, icons, and palette direction.",
       tags: ["UI", "design system", "dashboard", "cyberpunk", "product"],
       prompt:
@@ -402,7 +402,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 168,
       likes: 27,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/case_case112/output.jpg",
+        "/template-images/case_case112.jpg",
       description: "A museum-like scientific food cross-section on black velvet with handwritten annotations.",
       tags: ["food", "cutaway", "naturalist", "scientific", "poster"],
       prompt:
@@ -417,7 +417,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 111,
       likes: 19,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case11/output.jpg",
+        "/template-images/character_case11.jpg",
       description: "Place the visual language of a famous open-world game into a specific city, market, or local scene.",
       tags: ["game", "localization", "city", "character scene", "poster"],
       prompt:
@@ -432,7 +432,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 115,
       likes: 21,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/character_case15/output.jpg",
+        "/template-images/character_case15.jpg",
       description: "Turn a TV drama theme into a pixel life-sim concept board with scene overview, character turnarounds, and plot notes.",
       tags: ["pixel game", "TV drama", "concept board", "character", "scene"],
       prompt:
@@ -447,7 +447,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 104,
       likes: 17,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case4/output.jpg",
+        "/template-images/ui_case4.jpg",
       description: "A playful time-travel social media interface that merges Song Dynasty figures with modern mobile UI.",
       tags: ["UI", "social media", "Song Dynasty", "humor", "history"],
       prompt:
@@ -462,7 +462,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 105,
       likes: 20,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case105/output.jpg",
+        "/template-images/ui_case105.jpg",
       description: "A borderless multi-panel image board where each panel is independent while preserving subject consistency.",
       tags: ["multi-panel", "consistency", "moodboard", "portrait", "series"],
       prompt:
@@ -477,7 +477,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 160,
       likes: 28,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case160/output.jpg",
+        "/template-images/poster_case160.jpg",
       description: "Transform a single product photo into a 9-panel vertical commercial storyboard with titles, timing, and shot notes.",
       tags: ["commerce", "TVC", "storyboard", "product video", "9-panel"],
       prompt:
@@ -492,7 +492,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 112,
       likes: 24,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case112/output.jpg",
+        "/template-images/poster_case112.jpg",
       description: "A complete IP brand board with identity, packaging, posters, social mockups, and merchandise.",
       tags: ["brand", "merchandise", "IP", "packaging", "design board"],
       prompt:
@@ -507,7 +507,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 106,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case106/output.jpg",
+        "/template-images/ui_case106.jpg",
       description: "A realistic handwritten letter for emotional copy, thank-you notes, brand cards, or social visuals.",
       tags: ["handwriting", "letter", "emotion", "paper", "realistic"],
       prompt:
@@ -522,7 +522,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 132,
       likes: 23,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case132/output.jpg",
+        "/template-images/poster_case132.jpg",
       description: "Turn a real architectural photo into a refined anime film background while preserving the composition.",
       tags: ["architecture", "anime background", "photo repaint", "cinematic", "environment"],
       prompt:
@@ -537,7 +537,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 64,
       likes: 16,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case89/output.jpg",
+        "/template-images/poster_case89.jpg",
       description: "An Eastern wuxia movie poster with red robes, cliffs, sunset, flying needles, and heroic atmosphere.",
       tags: ["wuxia", "movie poster", "character", "Eastern", "cinematic"],
       prompt:
@@ -552,7 +552,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 65,
       likes: 16,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case90/output.jpg",
+        "/template-images/poster_case90.jpg",
       description: "Remix a classic story or brand idea into a 1990s Hong Kong movie poster aesthetic.",
       tags: ["Hong Kong cinema", "retro", "movie poster", "film grain", "creative ad"],
       prompt:
@@ -567,7 +567,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 136,
       likes: 22,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case136/output.jpg",
+        "/template-images/ui_case136.jpg",
       description: "Turn a person into a premium big-head collectible figurine wearing football-inspired streetwear.",
       tags: ["collectible", "3D", "football kit", "figurine", "character"],
       prompt:
@@ -582,7 +582,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 238,
       likes: 32,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case238/output.jpg",
+        "/template-images/poster_case238.jpg",
       description: "A high-end fashion collage poster with black-and-white film strips and a vivid color cutout.",
       tags: ["fashion", "collage", "portrait", "poster", "magazine"],
       prompt:
@@ -597,7 +597,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 121,
       likes: 19,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/portrait_case77/output.jpg",
+        "/template-images/portrait_case77.jpg",
       description: "A natural UGC product photo with realistic color grading, skin tones, lighting, and product placement.",
       tags: ["UGC", "product", "model", "realism", "social"],
       prompt:
@@ -612,7 +612,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 92,
       likes: 18,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/ui_case92/output.jpg",
+        "/template-images/ui_case92.jpg",
       description: "A blockbuster action scene with a running hero, urban explosion, damaged vehicles, rain, smoke, and debris.",
       tags: ["action", "cinematic", "explosion", "city", "realism"],
       prompt:
@@ -627,7 +627,7 @@ window.KEN_TEMPLATE_GROUPS = {
       views: 221,
       likes: 30,
       image:
-        "https://raw.githubusercontent.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts/main/images/poster_case221/output.jpg",
+        "/template-images/poster_case221.jpg",
       description: "A surreal commercial beverage poster where a coffee cup contains a miniature world.",
       tags: ["coffee", "surreal", "brand poster", "commercial", "beverage"],
       prompt:
